@@ -1,0 +1,141 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .question-container { display: none; margin-top: 20px; }
+        .question { margin-bottom: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 15px; background-color: blue; color: white; border: none; cursor: pointer; border-radius: 5px; }
+        button:hover { background-color: darkblue; }
+        #submitBtn, #nextBtn { margin-top: 20px; }
+        #result { margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+
+    <h1>Assessment Quiz</h1>
+
+    <form id="quiz-form">
+        {% for category, questions in questions.items %}
+            <div class="question-container" id="category-{{ forloop.counter0 }}">
+                <h3>{{ category }}</h3>
+                {% for question in questions %}
+                    <div class="question">
+                        <p><b>{{ question.question_text }}</b></p>
+                        {% for choice in question.choices %}
+                            <label>
+                                <input type="radio" name="q{{ forloop.parentloop.counter }}_{{ forloop.counter }}" value="{{ choice }}">
+                                {{ choice }}
+                            </label><br>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="button" id="nextBtn">Next</button>
+        <button type="submit" id="submitBtn" style="display: none;">Submit</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        const categories = document.querySelectorAll('.question-container');
+        let currentCategoryIndex = 0;
+        let answers = {};
+        
+        function showCategory(index) {
+            categories.forEach((cat, i) => {
+                cat.style.display = i === index ? "block" : "none";
+            });
+
+            document.getElementById("nextBtn").style.display = index < categories.length - 1 ? "inline-block" : "none";
+            document.getElementById("submitBtn").style.display = index === categories.length - 1 ? "inline-block" : "none";
+        }
+
+        document.getElementById("nextBtn").addEventListener("click", function() {
+            const formData = new FormData(document.getElementById("quiz-form"));
+            formData.forEach((value, key) => answers[key] = value);
+            
+            if (currentCategoryIndex < categories.length - 1) {
+                currentCategoryIndex++;
+                showCategory(currentCategoryIndex);
+            }
+        });
+
+        document.getElementById("quiz-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            formData.forEach((value, key) => answers[key] = value);
+
+            fetch('/coursesuggest/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(answers)
+            })
+            .then(response => response.json())
+            .then(data => {
+                let resultDiv = document.getElementById("result");
+                resultDiv.style.display = "block";
+                resultDiv.innerHTML = "<h3>Assessment Results:</h3>";
+
+                for (const category in data.scores) {
+                    resultDiv.innerHTML += `<p><b>${category}:</b> ${data.scores[category]} / 5</p>`;
+                }
+
+                resultDiv.innerHTML += `<h3>Recommended Course: ${data.recommended_course}</h3>`;
+                document.getElementById("quiz-form").style.display = "none";
+            })
+            .catch(error => console.error('Error submitting answers:', error));
+        });
+
+        showCategory(currentCategoryIndex);
+    </script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .category { margin-bottom: 40px; }
+        .question { margin-bottom: 20px; }
+        .choices label { display: block; margin-left: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Multiple Choice Quiz</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {% for category, questions in questions.items %}
+            <div class="category">
+                <h2>{{ category }}</h2>
+                {% for q in questions %}
+                    <div class="question">
+                        <p><strong>{{ q.question_text }}</strong></p>
+                       <!-- In quiz.html -->
+<div class="choices">
+    {% for choice in q.choices|slice:":3" %}  <!-- Limit to 3 options -->
+        {% with choice_letter=choice|slice:":1" %}
+            <label>
+                <input type="radio" name="{{ q.id }}" value="{{ choice_letter }}">
+                {{ choice }}
+            </label>
+        {% endwith %}
+    {% endfor %}
+</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit">Submit Quiz</button>
+    </form>
+</body>
+</html>
+

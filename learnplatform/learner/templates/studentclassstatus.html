@@ -1,0 +1,154 @@
+{% extends 'studentheader.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Applied Job Status</title>
+    
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="{% static 'admin/css/styles.css' %}" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+    <style>
+        /* Table Styling */
+        .table-container {
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Status Colors */
+        .status-pending {
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .status-approved {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        /* Button Styling */
+        .btn {
+            padding: 8px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-cancel {
+            background: #dc3545;
+        }
+
+        .btn-cancel:hover {
+            background: #c82333;
+        }
+
+        .btn-join {
+            background: #007bff;
+        }
+
+        .btn-join:hover {
+            background: #0056b3;
+        }
+
+        .disabled {
+            color: #6c757d;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="sb-nav-fixed">
+    <br><br>
+    <div class="container">
+        <div class="card mb-4 table-container">
+            <div class="card-header">
+                <i class="fas fa-table me-1"></i>
+                Applied Class Status
+            </div>
+            <div class="card-body">
+                <table id="datatablesSimple">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Cancel</th>
+                            <th>Join Class</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in datas %}
+                        {% if id == data.student_id and data.cancel == 0 %}
+                        <tr>
+                            <td>{{ data.Mentor_id.Name }}</td>
+                            <td>{{ data.date }}</td>
+
+                            {% if data.status == 0 %}
+                                <td class="status-pending">Pending</td>
+                                <td><a href="{% url 'cancel_pending_class' data.id %}" class="btn btn-cancel">Cancel</a></td>
+                                <td class="disabled">Waiting...</td>
+                            {% elif data.status == 1 %}
+                                <td class="status-approved">Approved</td>
+                                <td class="disabled">Already Approved</td>
+                                <td><a href="{{ data.url }}" class="btn btn-join">Join Class</a></td>
+                            {% elif data.status == 2 %}
+                                <td class="status-rejected">Rejected</td>
+                                <td class="disabled">Already Rejected</td>
+                                <td class="disabled">N/A</td>
+                            {% endif %}
+                        </tr>
+                        {% endif %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="{% static 'admin/js/scripts.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
+    <script src="{% static 'admin/js/datatables-simple-demo.js' %}"></script>
+</body>
+</html>
+{% endblock %}

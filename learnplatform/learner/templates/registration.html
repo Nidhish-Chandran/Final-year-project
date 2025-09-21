@@ -1,0 +1,162 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register</title>
+
+  <link rel="stylesheet" href="{% static 'login/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'login/css/fontawesome-all.min.css' %}">
+  <link rel="stylesheet" href="{% static 'login/css/iofrm-style.css' %}">
+
+  <style>
+    body {
+      background-color: #111;
+      color: #eee;
+      font-family: 'Courier New', Courier, monospace;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .register-wrapper {
+      width: 100%;
+      max-width: 600px;
+      padding: 30px;
+      background-color: #1a1a1a;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #000;
+      position: relative;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .back-btn a {
+      color: #ccc;
+      text-decoration: none;
+      border: 1px solid #555;
+      padding: 6px 12px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .back-btn a:hover {
+      background: #333;
+      color: #fff;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    .description {
+      text-align: center;
+      color: #bbb;
+      margin-bottom: 25px;
+      font-size: 1rem;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    form p {
+      flex: 1 1 45%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    form p label {
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #ccc;
+    }
+
+    form p input {
+      background: #222;
+      border: 1px solid #555;
+      color: #fff;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: border 0.3s;
+    }
+
+    form p input:focus {
+      outline: none;
+      border-color: #aaa;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: #444;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 1rem;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #666;
+    }
+
+    .login-redirect {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+
+    .login-redirect a {
+      color: #ccc;
+      text-decoration: underline;
+    }
+
+    .login-redirect a:hover {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-wrapper">
+    <div class="back-btn">
+      <a href="{% url 'index' %}"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
+
+    <h2>Register</h2>
+    <p class="description">Create your account on SkillNest</p>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      {{ logform.as_p }}
+      <button type="submit" class="submit-btn">Register</button>
+    </form>
+
+    <div class="login-redirect">
+      Already have an account? <a href="{% url 'login' %}">Login here</a>
+    </div>
+  </div>
+
+  <script src="{% static 'login/js/jquery.min.js' %}"></script>
+  <script src="{% static 'login/js/popper.min.js' %}"></script>
+  <script src="{% static 'login/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'login/js/main.js' %}"></script>
+
+</body>
+</html>

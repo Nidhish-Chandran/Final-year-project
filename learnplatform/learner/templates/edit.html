@@ -1,0 +1,382 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile Matters | Update Your Details</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --text: #2b2d42;
+            --light: #f8f9fa;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .profile-card {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            width: 90%;
+            max-width: 700px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            transform: scale(0.98);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-card:hover {
+            transform: scale(1);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);
+        }
+        
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--success);
+            border-radius: 2px;
+        }
+        
+        .welcome-message {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+            opacity: 0.9;
+        }
+        
+        .form-field {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: var(--light);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-light);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            background-color: var(--white);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        button {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            flex: 1;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--light);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+        
+        .error {
+            color: #e63946;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: block;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .avatar-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .progress-container {
+            width: 100%;
+            background: #e9ecef;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            height: 8px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            width: 75%;
+            border-radius: 8px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--text);
+            opacity: 0.8;
+            text-align: right;
+        }
+        
+        @media (max-width: 600px) {
+            .profile-card {
+                padding: 1.5rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+        <h1>Your Profile</h1>
+        <p class="welcome-message">We appreciate you taking the time to keep your information up to date. This helps us serve you better!</p>
+        
+        {% if messages %}
+        <div class="success-message" id="successMessage">
+            {% for message in messages %}
+            <div{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div class="avatar-section">
+            <div class="avatar">
+                {{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}
+            </div>
+            <div>
+                <strong>{{ request.user.get_full_name }}</strong>
+                <div style="font-size: 0.9rem; color: #6c757d;">Member since {{ request.user.date_joined|date:"F Y" }}</div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="profileProgress"></div>
+        </div>
+        <div class="progress-text">Profile 75% complete</div>
+        
+        <form method="post" id="profileForm">
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="form-field">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                <span class="error">{{ field.errors.0 }}</span>
+                {% endif %}
+                {% if field.help_text %}
+                <small style="display: block; color: #6c757d; margin-top: 0.5rem;">{{ field.help_text }}</small>
+                {% endif %}
+            </div>
+            {% endfor %}
+            
+            {% if login %}
+            <h2 style="margin: 1.5rem 0 1rem; color: var(--primary); font-size: 1.2rem;">Login Details</h2>
+            {% for field in login %}
+            <div class="form-field">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                <span class="error">{{ field.errors.0 }}</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% endif %}
+            
+            <div class="btn-group">
+                <button type="button" class="btn-secondary" onclick="window.history.back()">
+                    ← Back
+                </button>
+                <button type="submit" class="btn-primary">
+                    Save Changes →
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Show success message if exists
+        if (document.getElementById('successMessage')) {
+            const msg = document.getElementById('successMessage');
+            msg.style.display = 'block';
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                msg.style.opacity = '0';
+                setTimeout(() => {
+                    msg.style.display = 'none';
+                }, 500);
+            }, 5000);
+        }
+        
+        // Animate progress bar on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.getElementById('profileProgress');
+            progressBar.style.width = '0';
+            setTimeout(() => {
+                progressBar.style.width = '75%';
+            }, 300);
+            
+            // Add focus effects to form fields
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentNode.querySelector('label').style.color = 'var(--primary)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentNode.querySelector('label').style.color = 'var(--text)';
+                });
+                
+                // Add validation on blur
+                input.addEventListener('blur', function() {
+                    if (this.required && !this.value.trim()) {
+                        this.style.borderColor = '#e63946';
+                    } else {
+                        this.style.borderColor = '#e9ecef';
+                    }
+                });
+            });
+            
+            // Form submission feedback
+            const form = document.getElementById('profileForm');
+            form.addEventListener('submit', function(e) {
+                const submitBtn = this.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = 'Saving...';
+                submitBtn.disabled = true;
+                
+                // You could add AJAX submission here for better UX
+            });
+        });
+        
+        // Calculate and update profile completeness
+        function updateProfileCompleteness() {
+            // This would ideally come from your backend
+            // For demo purposes, we'll calculate based on filled fields
+            const form = document.getElementById('profileForm');
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            let filled = 0;
+            
+            inputs.forEach(input => {
+                if (input.value.trim()) filled++;
+            });
+            
+            const percentage = Math.min(100, Math.round((filled / inputs.length) * 100));
+            document.getElementById('profileProgress').style.width = percentage + '%';
+            document.querySelector('.progress-text').textContent = `Profile ${percentage}% complete`;
+        }
+        
+        // Update completeness when fields change
+        document.querySelectorAll('input, select, textarea').forEach(field => {
+            field.addEventListener('input', updateProfileCompleteness);
+            field.addEventListener('change', updateProfileCompleteness);
+        });
+        
+        // Initial calculation
+        updateProfileCompleteness();
+    </script>
+</body>
+</html>

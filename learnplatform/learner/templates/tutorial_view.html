@@ -1,0 +1,161 @@
+{% extends 'mentorheadder.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkillNest - Your Tutorials</title>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            margin: 0;
+            background: #f9fafc;
+            color: #1a202c;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #007cf0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        .card-body h3 {
+            font-size: 1.1rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .card-body p {
+            font-size: 0.9rem;
+            color: #4a5568;
+            margin: 0.25rem 0;
+        }
+
+        .actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .actions a {
+            flex: 1;
+            padding: 0.5rem;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .edit {
+            background: #e0f2ff;
+            color: #007cf0;
+            border: 1px solid #007cf0;
+        }
+
+        .edit:hover {
+            background: #007cf0;
+            color: #fff;
+        }
+
+        .delete {
+            background: #ffe0e0;
+            color: #d63333;
+            border: 1px solid #d63333;
+        }
+
+        .delete:hover {
+            background: #d63333;
+            color: #fff;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #4361ee, #4cc9f0);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: underline;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your Uploaded Tutorials</h1>
+        <div class="grid">
+            {% for data in datas %}
+            <div class="card">
+                <video src="{{ data.Video.url }}" controls></video>
+                <div class="card-body">
+                    <h3>{{ data.Topic_title }}</h3>
+                    <p><strong>Category:</strong> {{ data.CATEGORIES }}</p>
+                    <p><strong>Uploaded on:</strong> {{ data.Current_date }}</p>
+                    <div class="actions">
+                        <a class="edit" href="{% url 'tutorialedit' data.id %}">Edit</a>
+                        <a class="delete" href="{% url 'tutorialdelete' data.id %}">Delete</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 SkillNest. All rights reserved.</p>
+        <p>
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms of Service</a>
+        </p>
+    </footer>
+</body>
+</html>
+{% endblock %}

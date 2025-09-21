@@ -1,0 +1,153 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'login/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'login/css/fontawesome-all.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'login/css/iofrm-style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'login/css/iofrm-theme15.css' %}">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+
+        .profile-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .profile-card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .profile-card h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .profile-card .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .profile-card .form-group label {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .profile-card .form-group input,
+        .profile-card .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .profile-card .form-group input:focus,
+        .profile-card .form-group select:focus {
+            border-color: #007cf0;
+            outline: none;
+        }
+
+        .profile-card button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007cf0;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .profile-card button:hover {
+            background-color: #005bb5;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .back-link a {
+            color: #007cf0;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: red;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-container">
+        <div class="profile-card">
+            <h3>Edit Your Profile</h3>
+            
+            <!-- Profile Form -->
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Iterate through the form fields and display them -->
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+                
+                <!-- Submit Button -->
+                <button type="submit">Save Changes</button>
+            </form>
+
+            <!-- Error Message Display -->
+            {% if form.errors %}
+                <div class="error">
+                    <p>Please fix the errors in the form and try again.</p>
+                </div>
+            {% endif %}
+
+            <!-- Back Link -->
+            <div class="back-link">
+                <a href="{% url 'mentorindex' %}">Back to Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Links -->
+    <script src="{% static 'login/js/jquery.min.js' %}"></script>
+    <script src="{% static 'login/js/popper.min.js' %}"></script>
+    <script src="{% static 'login/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'login/js/main.js' %}"></script>
+</body>
+
+</html>

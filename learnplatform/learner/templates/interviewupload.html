@@ -1,0 +1,179 @@
+{% extends 'companyheader.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Upload</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+            font-size: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+            width: 450px;
+            margin-top: 60px;
+            backdrop-filter: blur(12px);
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+        }
+
+        .form-container:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Title */
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+            font-weight: 500;
+            color: #fff;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Form */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        form p {
+            text-align: left;
+            font-weight: 600;
+            color: #eee;
+            margin-bottom: 10px;
+        }
+
+        /* Input Fields */
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.85);
+            transition: 0.3s ease-in-out;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(33, 150, 243, 0.6);
+        }
+
+        /* Submit Button */
+        button {
+            margin-top: 20px;
+            background: linear-gradient(90deg, #ff8a00, #e52e71);
+            color: #fff;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 8px 20px rgba(229, 46, 113, 0.7);
+        }
+
+        /* Message Box */
+        .message-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(40, 167, 69, 0.2);
+            border-left: 5px solid rgba(40, 167, 69, 0.8);
+            border-radius: 10px;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Mobile Responsive */
+        @media screen and (max-width: 480px) {
+            .form-container {
+                width: 85%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- <div class="header">Interview Upload</div> -->
+
+    <div class="form-container">
+        <h1>Job Upload</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <!-- Submit Button -->
+            <button type="submit">Submit</button>
+        </form>
+
+        {% if messages %}
+            <div class="message-box">
+                <ul>
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modeRadios = document.querySelectorAll('input[name="mode"]');
+            const venueField = document.querySelector('label[for="id_venue"]').parentElement;
+
+            function toggleVenue() {
+                const selectedMode = document.querySelector('input[name="mode"]:checked');
+                if (selectedMode && selectedMode.value === "1") {
+                    venueField.style.display = "none";
+                } else {
+                    venueField.style.display = "block";
+                }
+            }
+
+            modeRadios.forEach(radio => radio.addEventListener("change", toggleVenue));
+            toggleVenue(); // Initial check
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

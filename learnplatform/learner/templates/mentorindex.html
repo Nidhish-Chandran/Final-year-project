@@ -1,0 +1,219 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkillNest - Mentor Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{% static 'user/img/favicon.ico' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@500&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: #f4f6f8;
+            color: #333;
+        }
+        header {
+            background: #ffffff;
+            color: #333;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.6s ease forwards;
+        }
+        @keyframes slideDown {
+        0% {
+            transform: translateY(-100%);
+            opacity: 0;
+            color: #999; /* starting color */
+        }
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+            color: #007bff; /* final color */
+        }
+}
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #007bff;
+        }
+        nav a {
+            color: #333;
+            text-decoration: none;
+            margin-left: 1.2rem;
+            font-weight: 500;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #007bff;
+            bottom: -5px;
+            left: 0;
+            transition: 0.3s ease;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        nav a:hover {
+            color: #007bff;
+        }
+        .hero {
+            padding: 4rem 2rem;
+            background: #e9f2ff;
+            color: #333;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+        from {
+        opacity: 0;
+        transform: translateY(20px);
+        background-color: #dbe9ff; /* light blue */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        background-color: #e9f2ff; /* final color */
+    }
+}
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+        }
+        .nav-buttons {
+            margin: 3rem auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            max-width: 1000px;
+        }
+        .nav-buttons a {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            background: white;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid #007bff;
+            transition: all 0.3s ease;
+        }
+        .nav-buttons a:hover {
+            background: #007bff;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            padding: 3rem 2rem;
+            background: #fff;
+        }
+        .feature-box {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+        .feature-box i {
+            font-size: 2.5rem;
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+        .feature-box h4 {
+            margin-bottom: 0.5rem;
+        }
+        .feature-box p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #212529;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fa fa-book"></i> SkillNest</h1>
+        <nav>
+            <a href="{% url 'mentorindex' %}">Home</a>
+            <a href="{% url 'students_applied_for_mentorclass' %}">Students</a>
+            <a href="{% url 'tutorialup' %}">Upload Tutorial</a>
+            <a href="{% url 'tutorialview' %}">View Tutorials</a>
+            <a href="{% url 'editmentor' %}">Profile</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h2>Welcome Mentor!</h2>
+            <p>Empower your students with knowledge, share your expertise, and grow your online teaching journey.</p>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="{% url 'tutorialup' %}"><i class="fas fa-upload"></i> Upload Tutorial</a>
+        <a href="{% url 'tutorialview' %}"><i class="fas fa-eye"></i> View Tutorials</a>
+        <a href="{% url 'students_applied_for_mentorclass' %}"><i class="fas fa-users"></i> View Students</a>
+        <a href="{% url 'editmentor' %}"><i class="fas fa-user-edit"></i> Edit Profile</a>
+        <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <section class="features">
+        <div class="feature-box">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h4>Interactive Teaching</h4>
+            <p>Engage with students through real-time Q&A and feedback tools.</p>
+        </div>
+        <div class="feature-box">
+            <i class="fas fa-chart-line"></i>
+            <h4>Track Progress</h4>
+            <p>Monitor student progress and tutorial performance with insights.</p>
+        </div>
+        <div class="feature-box">
+            <i class="fas fa-comments"></i>
+            <h4>Mentor Support</h4>
+            <p>Access peer support and resources to improve your mentorship.</p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 SkillNest. All rights reserved.
+    </footer>
+</body>
+</html>

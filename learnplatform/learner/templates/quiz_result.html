@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results | Learning Platform</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #6c757d;
+            --text-color: #212529;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3 {
+            color: var(--secondary-color);
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            border-bottom: 2px solid var(--medium-gray);
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .results-section {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .result-item {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .result-item:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .correct {
+            color: var(--success-color);
+            border-left-color: var(--success-color);
+        }
+        
+        .incorrect {
+            color: var(--error-color);
+            border-left-color: var(--error-color);
+        }
+        
+        .score-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .category-score {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 1rem;
+            flex: 1 1 200px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .top-category {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .tutorials {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .tutorial-card {
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .tutorial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tutorial-content {
+            padding: 1rem;
+        }
+        
+        .tutorial-meta {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        video {
+            width: 100%;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: var(--medium-gray);
+            margin: 1rem 0;
+        }
+        
+        .no-tutorials {
+            text-align: center;
+            padding: 2rem;
+            color: var(--dark-gray);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .tutorial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Quiz Results</h1>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="results-section">
+            <h2>Your Answers</h2>
+            {% for result in results %}
+                <div class="result-item {% if result.is_correct %}correct{% else %}incorrect{% endif %}">
+                    <strong>Question {{ result.q_id }} ({{ result.category }})</strong><br>
+                    <p>Your answer: {{ result.user_answer }}</p>
+                  
+                </div>
+            {% endfor %}
+        </section>
+        
+        <section class="score-card">
+            {% for cat, sc in category_scores.items %}
+                <div class="category-score">
+                    <h3>{{ cat }}</h3>
+                    <p>{{ sc }} / {{ total_questions|default:0 }}</p>
+                </div>
+            {% endfor %}
+        </section>
+        
+        <div class="top-category">
+            <h2>
+                {% if top_categories|length > 1 %}
+                    Top Categories: {{ top_categories|join:", " }} (tie with {{ max_score }} points)
+                {% else %}
+                    Top Category: {{ top_categories.0 }} with {{ max_score }} points
+                {% endif %}
+            </h2>
+        </div>
+        
+        <section class="tutorials">
+            <h2>Recommended Tutorials</h2>
+            {% if recommended_tutorials %}
+                <div class="tutorial-grid">
+                    {% for tutorial in recommended_tutorials %}
+                        <div class="tutorial-card">
+                            <video controls>
+                                <source src="{{ tutorial.Video.url }}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="tutorial-content">
+                                <h3>{{ tutorial.Topic_title }}</h3>
+                                <div class="tutorial-meta">
+                                    <p>Category: {{ tutorial.CATEGORIES }}</p>
+                                    <p>Added: {{ tutorial.Current_date }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-tutorials">
+                    <p>No tutorials available for the recommended categories at this time.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

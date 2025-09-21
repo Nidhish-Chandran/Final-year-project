@@ -1,0 +1,185 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>SkillNest - Learn Smarter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'user/img/favicon.ico' %}">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
+
+    <!-- CSS Libraries -->
+    <link rel="stylesheet" href="{% static 'user/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'user/css/style.css' %}">
+
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #fafafa;
+            margin: 0;
+            color: #333;
+        }
+    
+        .hero {
+            min-height: 100vh;
+            background: url("{% static 'user/img/skillnestbg.jpg' %}") center/cover no-repeat;
+            position: relative;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+    
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+    
+        .hero > div {
+            position: relative;
+            z-index: 1;
+        }
+    
+        .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #ffffff; /* Bright white */
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6); /* Adds depth */
+}
+
+        .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        color: #f0f0f0;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+    .btn-custom {
+        padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    border-radius: 50px;
+    margin: 0.5rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-custom:hover {
+    background-color: #0056b3;
+    transform: translateY(-3px) scale(1.05); /* slight lift and zoom */
+    box-shadow: 0 0 12px rgba(0, 123, 255, 0.6); /* glowing border */
+    color: #fff;
+}
+
+    
+        .features {
+            padding: 3rem 1rem;
+            text-align: center;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+    
+        .feature-box {
+            margin-bottom: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+    
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+    
+        .feature-box i {
+            font-size: 2.2rem;
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+    
+        .feature-box h5 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+    
+        .feature-box p {
+            font-size: 1rem;
+            color: #555;
+        }
+    
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+    
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div>
+            <h1>Welcome to SkillNest</h1>
+            <p>Interactive, flexible, and expert-led online courses to level up your skills.</p>
+            <div class="d-flex flex-wrap justify-content-center">
+                <a href="{% url 'login' %}" class="btn btn-light btn-custom">Login</a>
+                <a href="{% url 'regstudent' %}" class="btn btn-outline-light btn-custom">Register as Student</a>
+                <!-- <a href="{% url 'userregister' %}" class="btn btn-outline-light btn-custom">Register as User</a> -->
+                <a href="{% url 'mentorreg' %}" class="btn btn-outline-light btn-custom">Register as Mentor</a>
+                <a href="{% url 'company_register' %}" class="btn btn-outline-light btn-custom">Register as Company</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 feature-box">
+                    <i class="fa fa-graduation-cap"></i>
+                    <h5>Skilled Instructors</h5>
+                    <p>Learn from experienced educators and professionals.</p>
+                </div>
+                <div class="col-md-3 feature-box">
+                    <i class="fa fa-globe"></i>
+                    <h5>Online Classes</h5>
+                    <p>Flexible learning from anywhere, anytime.</p>
+                </div>
+                <div class="col-md-3 feature-box">
+                    <i class="fa fa-home"></i>
+                    <h5>Home Projects</h5>
+                    <p>Practical exercises to apply your knowledge.</p>
+                </div>
+                <div class="col-md-3 feature-box">
+                    <i class="fa fa-book-open"></i>
+                    <h5>Library Access</h5>
+                    <p>Explore a rich repository of learning materials.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 SkillNest. All rights reserved.
+    </footer>
+
+    <!-- JS Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="{% static 'user/js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>
